@@ -18,9 +18,8 @@
     <link rel="alternate" hreflang="x-default" href="https://deandraaqila.github.io/portofolio/">
 
     <!-- FAVICON LOGO DA -->
-    <link rel="icon" type="image/png" sizes="96x96" href="deandra.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="deandra.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/deandra.png">
-
 
 
     <!-- Open Graph metadata -->
@@ -78,22 +77,22 @@
            VARIABLES & RESET
            ================================================== */
         :root {
-            --bg-dark: #f8fafc;
-            --bg-card: rgba(255, 255, 255, 0.85);
-            --border-card: rgba(14, 165, 233, 0.2);
-            --primary-cyan: #0284c7;
-            --primary-blue: #2563eb;
-            --accent-purple: #6366f1;
-            --text-white: #0f172a;
-            --text-muted: #64748b;
+            --bg-dark: #030712;
+            --bg-card: rgba(9, 18, 38, .78);
+            --border-card: rgba(69, 139, 255, .28);
+            --primary-cyan: #38d9ff;
+            --primary-blue: #2a70ff;
+            --accent-purple: #818cf8;
+            --text-white: #f2f7ff;
+            --text-muted: #aebbd2;
             --font-main: 'Inter', sans-serif;
             --font-heading: 'Orbitron', sans-serif;
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            --nav-bg: rgba(248, 250, 252, 0.7);
-            --nav-scrolled: rgba(255, 255, 255, 0.9);
-            --input-bg: #ffffff;
-            --avatar-bg: #ffffff;
-            --footer-bg: #ffffff;
+            --nav-bg: rgba(5, 12, 28, .54);
+            --nav-scrolled: rgba(5, 12, 28, .82);
+            --input-bg: #0b1730;
+            --avatar-bg: #0b1730;
+            --footer-bg: #030712;
         }
 
         /* DARK MODE VARIABLES */
@@ -1640,6 +1639,410 @@
             .id-lanyard { top:-172px !important; height:212px !important; width:39px !important; }
         }
 
+        /* Portfolio navigation inspired by the reference: one unified glass control. */
+        .portfolio-tabs {
+            width:min(850px, 100%);
+            margin:0 auto 42px;
+            padding:8px;
+            display:grid;
+            grid-template-columns:repeat(4, 1fr);
+            gap:6px;
+            border:1px solid rgba(157,184,230,.18);
+            border-radius:20px;
+            background:rgba(4,10,24,.64);
+            backdrop-filter:blur(20px);
+            -webkit-backdrop-filter:blur(20px);
+            box-shadow:0 16px 45px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.05);
+        }
+        .portfolio-tab {
+            min-height:64px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:12px;
+            padding:10px 14px;
+            border-radius:14px;
+            color:#9eacc5;
+            font-weight:700;
+            text-decoration:none;
+            transition:transform .25s ease, color .25s ease, background .25s ease, box-shadow .25s ease;
+        }
+        .portfolio-tab i { font-size:1.2rem; color:#a9b9d3; }
+        .portfolio-tab:hover, .portfolio-tab.active {
+            color:#fff;
+            background:linear-gradient(135deg,#2d6df1,#2459d8);
+            box-shadow:0 8px 22px rgba(36,89,216,.28), inset 0 1px rgba(255,255,255,.18);
+            transform:translateY(-1px);
+        }
+        .portfolio-tab.active i, .portfolio-tab:hover i { color:#fff; }
+        .portfolio-tab { border:0; font:inherit; cursor:pointer; }
+        .portfolio-view { display:none; animation:portfolioViewIn .35s ease both; }
+        .portfolio-view.active { display:block; }
+        .portfolio-inline-grid { max-width:1050px; margin:0 auto; }
+        .achievement-grid { max-width:1050px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+        .achievement-card { min-height:210px; padding:28px 22px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px; }
+        .achievement-card i { color:#38d9ff; font-size:2rem; }
+        .achievement-card strong { color:#f4f8ff; font-size:1rem; }
+        .achievement-card span { color:#aebbd2; font-size:.86rem; line-height:1.55; }
+        .tech-stack-panel { max-width:1050px; margin:0 auto; min-height:210px; padding:35px; display:flex; flex-wrap:wrap; align-content:center; justify-content:center; gap:14px; }
+        .tech-stack-panel span { padding:14px 20px; color:#e9f2ff; border:1px solid rgba(80,160,255,.28); border-radius:999px; background:rgba(21,70,145,.22); font-weight:700; }
+        /* Certificates are presented in the Portfolio panel, like the reference site. */
+        #certifications { display:none; }
+        @keyframes portfolioViewIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+        .navbar .nav-container {
+            background:rgba(5,10,22,.48) !important;
+            border-color:rgba(177,202,239,.24) !important;
+            box-shadow:0 14px 42px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.1) !important;
+        }
+        .navbar.scrolled .nav-container { background:rgba(3,8,19,.68) !important; }
+        .id-badge {
+            animation:none !important;
+            cursor:grab !important;
+            touch-action:none !important;
+            user-select:none !important;
+            transform:translate3d(var(--badge-x,0px),var(--badge-y,0px),0) rotate(var(--badge-tilt,4deg)) !important;
+        }
+        .id-badge:active { cursor:grabbing !important; }
+
+        /* Reference-style header: transparent, lightweight, with a compact menu. */
+        .navbar,
+        .navbar.scrolled {
+            top:0 !important;
+            left:0 !important;
+            transform:none !important;
+            width:100% !important;
+            max-width:none !important;
+            padding:18px clamp(22px, 6vw, 84px) !important;
+            background:transparent !important;
+            border:0 !important;
+            box-shadow:none !important;
+        }
+        .navbar .nav-container,
+        .navbar.scrolled .nav-container {
+            width:100%;
+            min-height:52px;
+            justify-content:space-between;
+            padding:0 !important;
+            border:0 !important;
+            border-radius:0 !important;
+            background:transparent !important;
+            box-shadow:none !important;
+            backdrop-filter:none;
+        }
+        .nav-logo { display:block !important; font-size:1.04rem; letter-spacing:1.2px; }
+        .nav-logo .logo-text { color:#f4f8ff; }
+        .navbar .nav-links {
+            position:absolute;
+            top:76px;
+            right:clamp(22px, 6vw, 84px);
+            left:auto;
+            display:none !important;
+            flex-direction:column;
+            align-items:stretch;
+            gap:4px !important;
+            min-width:190px;
+            padding:10px !important;
+            border:1px solid rgba(157,184,230,.2);
+            border-radius:18px;
+            background:rgba(4,10,24,.88);
+            backdrop-filter:blur(22px);
+            box-shadow:0 18px 45px rgba(0,0,0,.42);
+        }
+        .navbar .nav-links.active { display:flex !important; }
+        .navbar .nav-item { width:100%; padding:11px 14px !important; text-align:left; }
+        .navbar .language-item { margin-left:auto; margin-right:10px; }
+        .navbar .language-button { min-width:58px; height:36px; padding:0 11px; background:rgba(255,255,255,.06); border-color:rgba(177,202,239,.22); }
+        .navbar .hamburger { display:flex !important; width:42px; height:42px; padding:9px; align-items:center; justify-content:center; gap:5px; background:rgba(255,255,255,.06); border:1px solid rgba(177,202,239,.22); border-radius:50%; }
+        .navbar .hamburger .bar { display:block; width:17px; height:2px; border-radius:2px; background:#e9f2ff; }
+        .navbar .hamburger .bar:nth-child(2) { width:12px; margin-left:5px; }
+        .navbar.nav-hidden { transform:translateY(-120%) !important; }
+
+        @media (max-width:700px) {
+            .portfolio-tabs { grid-template-columns:repeat(2, 1fr); margin-bottom:30px; border-radius:17px; }
+            .portfolio-tab { min-height:54px; gap:8px; padding:9px 8px; font-size:.78rem; }
+            .portfolio-tab i { font-size:1rem; }
+            .achievement-grid { grid-template-columns:1fr; gap:14px; }
+            .achievement-card { min-height:150px; }
+            .tech-stack-panel { padding:24px 15px; gap:9px; }
+            .tech-stack-panel span { padding:11px 14px; font-size:.78rem; }
+        }
+        @media (max-width:380px) {
+            .portfolio-tab { font-size:.7rem; }
+        }
+
+        /* Final compact pill treatment. */
+        .navbar,
+        .navbar.scrolled { top:20px !important; left:50% !important; transform:translateX(-50%) !important; width:max-content !important; max-width:calc(100% - 32px) !important; padding:0 !important; }
+        .navbar .nav-container,
+        .navbar.scrolled .nav-container { width:auto; min-height:62px; padding:7px 10px 7px 20px !important; border:1px solid rgba(157,184,230,.25) !important; border-radius:999px !important; background:rgba(3,8,18,.78) !important; backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); box-shadow:0 12px 38px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.09) !important; }
+        .navbar .nav-logo { display:none !important; }
+        .navbar .language-item { display:flex !important; position:static !important; margin:0 0 0 8px !important; }
+        .navbar .language-button { min-width:58px; height:40px; padding:0 11px; background:rgba(255,255,255,.06); border-color:rgba(177,202,239,.22); }
+        .navbar .nav-links { position:static; display:flex !important; flex-direction:row; align-items:center; min-width:0; padding:0 !important; border:0; background:transparent; box-shadow:none; backdrop-filter:none; }
+        .navbar .nav-item { width:auto; text-align:center; color:#dce7fa !important; font-size:.88rem !important; padding:10px 17px !important; border-radius:999px !important; }
+        .navbar .nav-item.active, .navbar .nav-item:hover { color:#fff !important; background:linear-gradient(135deg,rgba(62,111,205,.28),rgba(37,72,137,.2)) !important; box-shadow:inset 0 0 0 1px rgba(157,184,230,.2) !important; }
+        .navbar .nav-sound-button { width:40px; height:40px; margin-left:8px; display:flex; align-items:center; justify-content:center; color:#e6efff; background:rgba(255,255,255,.08); border:1px solid rgba(177,202,239,.2); border-radius:50%; cursor:pointer; }
+        .navbar .hamburger { display:none !important; }
+        .portfolio-tabs { max-width:1050px; padding:7px; grid-template-columns:repeat(4,1fr); gap:4px; background:rgba(3,8,20,.62); }
+        .portfolio-tab, .portfolio-tab:hover { appearance:none; -webkit-appearance:none; background:transparent; color:#9eacc5; box-shadow:none; transform:none; }
+        .portfolio-tab.active { color:#fff; background:linear-gradient(135deg,#2f6ff1,#285bd9); box-shadow:0 8px 22px rgba(36,89,216,.28),inset 0 1px rgba(255,255,255,.18); }
+        .portfolio-tab i { color:#a9b9d3; }
+        .portfolio-tab.active i { color:#fff; }
+        @media (max-width:700px) {
+            .navbar, .navbar.scrolled { top:10px !important; width:calc(100% - 8px) !important; max-width:none !important; }
+            .navbar .nav-container, .navbar.scrolled .nav-container { width:100%; min-height:58px; padding:6px 9px 6px 16px !important; border-radius:999px !important; justify-content:flex-end; }
+            .navbar .nav-logo { display:block !important; margin-right:auto; font-size:.82rem; letter-spacing:.5px; }
+            .navbar .nav-logo .logo-text { color:#f4f8ff; }
+            .navbar .language-button { min-width:40px; height:40px; border-radius:999px; font-size:.72rem; }
+            .navbar .hamburger { width:40px; height:40px; }
+            .navbar .nav-links { position:absolute; top:65px; left:0; right:0; display:none !important; flex-direction:column; align-items:stretch; padding:10px !important; border:1px solid rgba(157,184,230,.2); border-radius:18px; background:rgba(3,8,20,.92); box-shadow:0 18px 38px rgba(0,0,0,.42); }
+            .navbar .nav-links.active { display:flex !important; }
+            .navbar .nav-item { width:100%; text-align:center; }
+            .navbar .language-item { display:flex !important; position:static !important; margin:0 8px 0 0 !important; }
+            .navbar .nav-sound-button { display:none; }
+            .navbar .hamburger { display:flex !important; }
+        }
+
+        /* Galaxy atmosphere and falling meteor trails. */
+        body {
+            background:
+                radial-gradient(ellipse at 8% 42%, rgba(20,75,190,.28), transparent 35%),
+                radial-gradient(ellipse at 92% 78%, rgba(0,80,150,.08), transparent 30%),
+                #01050f !important;
+        }
+        body::before { opacity:.72 !important; background-size:320px 270px !important; }
+        .bg-grid { opacity:.045 !important; }
+        #network-canvas { opacity:.12 !important; }
+        .glow-orb { opacity:.18 !important; }
+        .meteor-field { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+        .hero-section, .section, .footer { position:relative; z-index:1; }
+        .meteor {
+            position:absolute;
+            top:-12vh;
+            left:var(--meteor-left);
+            width:clamp(90px, 12vw, 175px);
+            height:2px;
+            border-radius:999px;
+            opacity:0;
+            transform:rotate(135deg);
+            background:linear-gradient(90deg, transparent, rgba(128,207,255,.3) 28%, #e7f8ff 82%, transparent);
+            box-shadow:0 0 8px rgba(99,197,255,.9), 0 0 20px rgba(33,125,255,.55);
+            animation:meteorFall var(--meteor-duration) linear var(--meteor-delay) infinite;
+        }
+        .meteor::after { content:""; position:absolute; right:0; top:50%; width:7px; height:7px; transform:translateY(-50%); border-radius:50%; background:#fff; box-shadow:0 0 12px 3px #9bddff, 0 0 24px 5px rgba(45,125,255,.75); }
+        @keyframes meteorFall {
+            0% { opacity:0; transform:translate3d(0,0,0) rotate(135deg) scaleX(.55); }
+            8% { opacity:.9; }
+            32% { opacity:.75; }
+            48%,100% { opacity:0; transform:translate3d(44vw, 72vh, 0) rotate(135deg) scaleX(1); }
+        }
+        @media (max-width:700px) {
+            .meteor { width:92px; animation-duration:9s; }
+            .meteor:nth-child(n+4) { display:none; }
+        }
+        @media (prefers-reduced-motion:reduce) { .meteor { animation:none !important; display:none !important; } }
+
+        /* Starfield background supplied from the reference design. */
+        body {
+            margin:0;
+            min-height:100vh;
+            background-color:#090a0f !important;
+            background-image:
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%) !important;
+            background-size:550px 550px, 350px 350px, 100% 100% !important;
+            animation:bintangBergerak 38s linear infinite;
+        }
+        body::before { opacity:0 !important; }
+        .bg-grid { opacity:0 !important; }
+        #network-canvas { opacity:.08 !important; }
+        .orb-1 { animation:galaxyDriftOne 18s ease-in-out infinite alternate; }
+        .orb-2 { animation:galaxyDriftTwo 23s ease-in-out infinite alternate; }
+        @keyframes galaxyDriftOne { from { transform:translate3d(-18px,-8px,0) scale(.95); } to { transform:translate3d(36px,24px,0) scale(1.14); } }
+        @keyframes galaxyDriftTwo { from { transform:translate3d(20px,18px,0) scale(1.05); } to { transform:translate3d(-28px,-22px,0) scale(.9); } }
+        @keyframes bintangBergerak {
+            from { background-position:0 0, 40px 60px, 0 0; }
+            to { background-position:0 -1000px, 40px -940px, 0 0; }
+        }
+        @media (prefers-reduced-motion:reduce) { body, .orb-1, .orb-2 { animation:none !important; } }
+
+        /* Reference-style hover: lifted cards, luminous edge and moving highlight. */
+        .project-card,
+        .certification-card,
+        .achievement-card,
+        .skill-card,
+        .timeline-content,
+        .soft-card {
+            position:relative;
+            overflow:hidden;
+            transition:transform .42s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .35s ease;
+        }
+        .project-card::before,
+        .certification-card::before,
+        .achievement-card::before,
+        .skill-card::before,
+        .timeline-content::before,
+        .soft-card::before {
+            content:"";
+            position:absolute;
+            inset:0;
+            z-index:2;
+            pointer-events:none;
+            opacity:0;
+            padding:1px;
+            border-radius:inherit;
+            background:linear-gradient(115deg, transparent 15%, rgba(80,178,255,.2) 35%, rgba(255,214,93,.95) 50%, rgba(90,205,255,.75) 62%, transparent 84%);
+            background-size:250% 100%;
+            -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite:xor;
+            mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite:exclude;
+            transform:none;
+        }
+        .project-card:hover,
+        .certification-card:hover,
+        .achievement-card:hover,
+        .skill-card:hover,
+        .timeline-content:hover,
+        .soft-card:hover {
+            transform:translateY(-9px) scale(1.012);
+            border-color:rgba(154,218,255,.78) !important;
+            box-shadow:0 24px 60px rgba(0,0,0,.52), 0 0 0 1px rgba(91,181,255,.28), 0 0 30px rgba(46,128,255,.2) !important;
+        }
+        .project-card:hover::before,
+        .certification-card:hover::before,
+        .achievement-card:hover::before,
+        .skill-card:hover::before,
+        .timeline-content:hover::before,
+        .soft-card:hover::before { opacity:1; animation:cardShimmer 1.15s ease forwards; }
+        .project-card > *,
+        .certification-card > *,
+        .achievement-card > *,
+        .skill-card > *,
+        .timeline-content > *,
+        .soft-card > * { position:relative; z-index:3; }
+        @keyframes cardShimmer { from { background-position:-180% 0; } to { background-position:180% 0; } }
+        @media (prefers-reduced-motion:reduce) {
+            .project-card:hover, .certification-card:hover, .achievement-card:hover, .skill-card:hover, .timeline-content:hover, .soft-card:hover { transform:translateY(-4px); }
+            .project-card:hover::before, .certification-card:hover::before, .achievement-card:hover::before, .skill-card:hover::before, .timeline-content:hover::before, .soft-card:hover::before { animation:none; }
+        }
+
+        /* Long diagonal meteors and a moving/twinkling star layer. */
+        body { animation-duration:28s !important; }
+        body::before {
+            opacity:.58 !important;
+            background-image:
+                radial-gradient(1px 1px at 8% 18%, #fff 98%, transparent),
+                radial-gradient(2px 2px at 19% 64%, #d9efff 98%, transparent),
+                radial-gradient(1px 1px at 31% 32%, #fff 98%, transparent),
+                radial-gradient(1px 1px at 46% 78%, #bfe6ff 98%, transparent),
+                radial-gradient(2px 2px at 58% 20%, #fff 98%, transparent),
+                radial-gradient(1px 1px at 71% 53%, #d8efff 98%, transparent),
+                radial-gradient(1px 1px at 86% 24%, #fff 98%, transparent),
+                radial-gradient(2px 2px at 94% 76%, #b9e8ff 98%, transparent) !important;
+            background-size:420px 360px !important;
+            animation:starfieldMove 34s linear infinite, starPulse 4.5s ease-in-out infinite alternate !important;
+        }
+        @keyframes starfieldMove { from { transform:translate3d(0,0,0); } to { transform:translate3d(-110px,85px,0); } }
+        @keyframes starPulse { from { opacity:.34; } to { opacity:.78; } }
+        .meteor { top:8vh; width:clamp(150px, 19vw, 285px); height:2px; transform:rotate(45deg); background:linear-gradient(90deg, transparent 0%, rgba(105,171,255,.12) 32%, rgba(160,218,255,.72) 78%, #eafaff 100%); box-shadow:0 0 7px rgba(130,202,255,.65), 0 0 16px rgba(38,115,255,.32); }
+        .meteor::after { display:none; }
+        .meteor:nth-child(1) { top:7%; left:15%; }
+        .meteor:nth-child(2) { top:18%; left:38%; }
+        .meteor:nth-child(3) { top:4%; left:63%; }
+        .meteor:nth-child(4) { top:27%; left:78%; }
+        .meteor:nth-child(5) { top:12%; left:87%; }
+        @keyframes meteorFall {
+            0% { opacity:0; transform:translate3d(-18vw,-18vh,0) rotate(45deg); }
+            8% { opacity:.9; }
+            38% { opacity:.72; }
+            58%,100% { opacity:0; transform:translate3d(30vw,42vh,0) rotate(45deg); }
+        }
+        @media (max-width:700px) {
+            body { animation-duration:24s !important; }
+            .meteor { width:145px; }
+            .meteor:nth-child(n+4) { display:block; }
+        }
+        @media (prefers-reduced-motion:reduce) { body::before { animation:none !important; } }
+
+        /* Interactive starfield and brighter text hover state. */
+        body {
+            background:radial-gradient(circle at 12% 20%, #10213d 0%, #060b14 45%, #020307 100%) !important;
+            animation:none !important;
+        }
+        html, body, .hero-section, .section, .about-container, .projects-grid, .gallery-grid, .certification-grid { background-color:transparent !important; }
+        .hero-section, .section { background:transparent !important; }
+        .starfield { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+        .starfield .star { position:absolute; border-radius:50%; background:#fff; box-shadow:0 0 4px rgba(255,255,255,.85),0 0 10px rgba(138,202,255,.35); animation:starDriftTwinkle var(--star-duration,4s) ease-in-out infinite alternate; }
+        @keyframes starDriftTwinkle {
+            0% { opacity:.25; transform:translate3d(0,0,0) scale(.8); }
+            50% { opacity:.8; }
+            100% { opacity:1; transform:translate3d(var(--star-dx,12px),var(--star-dy,18px),0) scale(1.1); }
+        }
+        .portfolio-tab:hover span, .portfolio-tab:focus-visible span, .portfolio-tab.active span,
+        .portfolio-tab:hover i, .portfolio-tab:focus-visible i, .portfolio-tab.active i,
+        .nav-item:hover, .nav-item:focus-visible, .nav-item.active { text-shadow:0 0 7px rgba(165,224,255,.85),0 0 18px rgba(42,130,255,.55); }
+        .portfolio-tab:focus-visible { outline:2px solid rgba(105,210,255,.8); outline-offset:2px; }
+        @media (prefers-reduced-motion:reduce) { .starfield .star { animation:none; opacity:.75; } }
+        /* Final contrast and compact responsive portfolio tabs. */
+        body { background:radial-gradient(circle at 12% 20%, rgba(16,33,61,.55) 0%, #060b14 45%, #020307 100%) !important; }
+        .glow-orb { opacity:.08 !important; }
+        .portfolio-tabs { max-width:980px; padding:5px; border-radius:16px; }
+        .portfolio-tab { min-height:54px; padding:8px 10px; gap:9px; font-size:.86rem; border-radius:11px; }
+        .portfolio-tab i { font-size:1.05rem; }
+        @media (max-width:700px) {
+            .portfolio-tabs { width:100%; margin-bottom:22px; padding:4px; border-radius:14px; }
+            .portfolio-tab { min-height:48px; padding:7px 6px; gap:6px; font-size:.7rem; border-radius:10px; }
+            .portfolio-tab i { font-size:.9rem; }
+        }
+
+        /* Keep the galaxy dark and remove the rectangular navbar backdrop. */
+        body { background:radial-gradient(circle at 12% 20%, rgba(16,33,61,.34) 0%, #060b14 45%, #020307 100%) !important; }
+        body::after { display:none !important; }
+        .glow-orb { opacity:.035 !important; }
+        .navbar, .navbar.scrolled { background:transparent !important; border:0 !important; box-shadow:none !important; }
+        .navbar::before, .navbar::after { display:none !important; }
+
+        /* Final dark scene reset: remove every accidental grey overlay and navbar wrapper. */
+        html { background:#020307 !important; }
+        body {
+            background-color:#020307 !important;
+            background-image:radial-gradient(circle at 12% 20%, rgba(16,33,61,.22) 0%, #050a12 44%, #010204 100%) !important;
+        }
+        body::before,
+        body::after,
+        .bg-grid,
+        #network-canvas,
+        .glow-orb { display:none !important; }
+        .navbar,
+        .navbar.scrolled {
+            background:none !important;
+            background-color:transparent !important;
+            background-image:none !important;
+        }
+        .navbar .nav-container,
+        .navbar.scrolled .nav-container {
+            background:rgba(2,6,15,.84) !important;
+            background-color:rgba(2,6,15,.84) !important;
+        }
+
+        .portfolio-inline-grid .certification-card { display:flex; flex-direction:column; min-height:400px; background:rgba(5,14,32,.86); }
+        .portfolio-inline-grid .certification-card img { flex:0 0 245px; }
+        .portfolio-inline-grid .certification-info { display:block !important; flex:1; padding:22px 24px 24px !important; background:rgba(5,14,32,.92); }
+        .portfolio-inline-grid .certification-info h3 { display:block !important; margin:0 0 7px !important; color:#f5f8ff !important; font-size:1.05rem; }
+        .portfolio-inline-grid .certification-info p { display:block !important; margin:0 !important; color:#aebbd2 !important; font-size:.9rem; line-height:1.55; }
+        .project-card:hover::before,
+        .certification-card:hover::before,
+        .achievement-card:hover::before,
+        .skill-card:hover::before,
+        .timeline-content:hover::before,
+        .soft-card:hover::before {
+            animation:none;
+            background:conic-gradient(from var(--hover-angle, 0deg), transparent 0 60%, rgba(63,174,255,.22) 68%, #f4fcff 74%, rgba(255,206,86,.9) 78%, rgba(64,194,255,.6) 84%, transparent 92%);
+            background-size:100% 100%;
+        }
+
     </style>
 </head>
 <body>
@@ -1649,17 +2052,24 @@
     <div class="glow-orb orb-1"></div>
     <div class="glow-orb orb-2"></div>
     <canvas id="network-canvas"></canvas>
+    <div class="starfield" id="starfield" aria-hidden="true"></div>
+    <div class="meteor-field" aria-hidden="true">
+        <span class="meteor" style="--meteor-left:12%;--meteor-delay:1s;--meteor-duration:8s"></span>
+        <span class="meteor" style="--meteor-left:32%;--meteor-delay:4.5s;--meteor-duration:10s"></span>
+        <span class="meteor" style="--meteor-left:58%;--meteor-delay:7s;--meteor-duration:9s"></span>
+        <span class="meteor" style="--meteor-left:78%;--meteor-delay:2.5s;--meteor-duration:11s"></span>
+        <span class="meteor" style="--meteor-left:91%;--meteor-delay:9s;--meteor-duration:8.5s"></span>
+    </div>
 
     <!-- Floating Navbar -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
+            <a class="nav-logo" href="#home" aria-label="deandra.dev home"><span class="logo-text">deandra<span class="cyan-text">.dev</span></span></a>
             <ul class="nav-links">
                 <li><a href="#home" class="nav-item active">Home</a></li>
                 <li><a href="#about" class="nav-item">About</a></li>
                 <li><a href="#projects" class="nav-item">Portfolio</a></li>
-                <li><a href="#certifications" class="nav-item">Sertifikasi</a></li>
                 <li><a href="#contact" class="nav-item">Contact</a></li>
-                <li class="nav-sound-item"><button class="theme-toggle" id="themeToggle" aria-label="Ganti tema"><i class="fa-solid fa-sun"></i></button></li>
             </ul>
             <div class="language-item" id="languageItem"><label class="sr-only" for="languageSelect">Pilih bahasa</label><select class="language-select" id="languageSelect" aria-hidden="true" tabindex="-1"><option value="id">ID</option><option value="en">EN</option><option value="ja">日本語</option><option value="ar">العربية</option></select><button type="button" class="language-button" id="languageButton" aria-haspopup="true" aria-expanded="false"><span>ID</span><i class="fa-solid fa-chevron-down"></i></button><div class="language-menu" role="menu"><button type="button" class="language-option active" data-lang="id" role="menuitem">ID · Indonesia</button><button type="button" class="language-option" data-lang="en" role="menuitem">EN · English</button><button type="button" class="language-option" data-lang="ja" role="menuitem">日本語 · 日本語</button><button type="button" class="language-option" data-lang="ar" role="menuitem">العربية · العربية</button></div></div>
             <button class="hamburger" type="button" aria-label="Buka menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
@@ -1964,6 +2374,14 @@
             <div class="title-underline"></div>
         </div>
 
+        <div class="portfolio-tabs" role="tablist" aria-label="Portfolio navigation">
+            <button class="portfolio-tab active" type="button" role="tab" aria-selected="true" data-portfolio-view="projects"><i class="fa-solid fa-code"></i><span>Projects</span></button>
+            <button class="portfolio-tab" type="button" role="tab" aria-selected="false" data-portfolio-view="certificates"><i class="fa-solid fa-award"></i><span>Certificates</span></button>
+            <button class="portfolio-tab" type="button" role="tab" aria-selected="false" data-portfolio-view="achievements"><i class="fa-solid fa-trophy"></i><span>Achievements</span></button>
+            <button class="portfolio-tab" type="button" role="tab" aria-selected="false" data-portfolio-view="tech"><i class="fa-solid fa-microchip"></i><span>Tech Stack</span></button>
+        </div>
+
+        <div class="portfolio-view active" data-portfolio-panel="projects">
         <div class="projects-grid">
             <!-- Project Card 1 -->
             <div class="project-card gallery-item glass-card reveal-scale" onclick="openLightbox('logo debian.jpg')">
@@ -2048,6 +2466,36 @@
                     <p>Pembuatan poster digital, feed media sosial, dan banner promosi dengan estetika modern.</p>
                     <a href="#gallery" class="btn-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
+            </div>
+        </div>
+        </div>
+
+        <div class="portfolio-view" data-portfolio-panel="certificates">
+            <div class="certification-grid portfolio-inline-grid">
+                <article class="certification-card gallery-item glass-card" onclick="openLightbox('eric2.jpeg')">
+                    <img src="eric2.jpeg" alt="Dokumentasi sertifikasi pertama">
+                    <div class="gallery-hover"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    <div class="certification-info"><h3>Sertifikat Eric 2026</h3><p>International Electronics and Robotics Innovations Competition (ERIC) 2026.</p></div>
+                </article>
+                <article class="certification-card gallery-item glass-card" onclick="openLightbox('lia2.png')">
+                    <img src="lia2.png" alt="Dokumentasi sertifikasi kedua">
+                    <div class="gallery-hover"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    <div class="certification-info"><h3>Certificate Of Achievement</h3><p>General English for Adults – Pre-Intermediate Level.</p></div>
+                </article>
+            </div>
+        </div>
+
+        <div class="portfolio-view" data-portfolio-panel="achievements">
+            <div class="achievement-grid">
+                <article class="achievement-card glass-card"><i class="fa-solid fa-medal"></i><strong>ERIC 2026</strong><span>International Electronics &amp; Robotics Innovations Competition</span></article>
+                <article class="achievement-card glass-card"><i class="fa-solid fa-certificate"></i><strong>English Certificate</strong><span>General English for Adults – Pre-Intermediate Level</span></article>
+                <article class="achievement-card glass-card"><i class="fa-solid fa-rocket"></i><strong>Hands-on Practice</strong><span>Server, networking, MikroTik, fiber optic, and graphic design projects</span></article>
+            </div>
+        </div>
+
+        <div class="portfolio-view" data-portfolio-panel="tech">
+            <div class="tech-stack-panel glass-card">
+                <span>Linux / Debian</span><span>Computer Networking</span><span>MikroTik</span><span>Fiber Optic</span><span>HTML &amp; CSS</span><span>JavaScript</span><span>Canva</span>
             </div>
         </div>
     </section>
@@ -2217,29 +2665,22 @@
     <script>
         document.addEventListener("DOMContentLoaded", () => {
 
-            /* 0. DARK / LIGHT MODE SWITCHER */
-            const themeToggleBtn = document.getElementById("themeToggle");
-            const htmlElement = document.documentElement;
-
-            const savedTheme = localStorage.getItem("theme") || "dark";
-            htmlElement.setAttribute("data-theme", savedTheme);
-            updateThemeIcon(savedTheme);
-
-            themeToggleBtn.addEventListener("click", () => {
-                const currentTheme = htmlElement.getAttribute("data-theme");
-                const newTheme = currentTheme === "light" ? "dark" : "light";
-                
-                htmlElement.setAttribute("data-theme", newTheme);
-                localStorage.setItem("theme", newTheme);
-                updateThemeIcon(newTheme);
-            });
-
-            function updateThemeIcon(theme) {
-                const icon = themeToggleBtn.querySelector("i");
-                if (theme === "dark") {
-                    icon.className = "fa-solid fa-sun";
-                } else {
-                    icon.className = "fa-solid fa-moon";
+            /* Generate small moving stars so the galaxy never feels static. */
+            const starfield = document.getElementById("starfield");
+            if (starfield && !starfield.children.length) {
+                const starCount = window.matchMedia("(max-width:700px)").matches ? 30 : 45;
+                for (let i = 0; i < starCount; i++) {
+                    const star = document.createElement("span");
+                    star.className = "star";
+                    const size = Math.random() * 2 + 1;
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    star.style.setProperty("--star-duration", `${Math.random() * 3 + 2}s`);
+                    star.style.setProperty("--star-dx", `${(Math.random() - .5) * 34}px`);
+                    star.style.setProperty("--star-dy", `${(Math.random() - .5) * 34}px`);
+                    starfield.appendChild(star);
                 }
             }
 
@@ -2274,6 +2715,57 @@
             window.addEventListener("scroll", updateNavbar, { passive: true });
             updateNavbar();
 
+            /* Hanging name card: drag on mobile/desktop and release for a natural swing. */
+            const badge = document.querySelector(".id-badge");
+            if (badge) {
+                let dragging = false, startX = 0, startY = 0, originX = 0, originY = 0;
+                let lastX = 0, velocityX = 0;
+                const setBadge = (x, y, tilt) => {
+                    badge.style.setProperty("--badge-x", `${x}px`);
+                    badge.style.setProperty("--badge-y", `${y}px`);
+                    badge.style.setProperty("--badge-tilt", `${tilt}deg`);
+                };
+                badge.addEventListener("pointerdown", event => {
+                    dragging = true;
+                    badge.setPointerCapture(event.pointerId);
+                    badge.classList.add("is-dragging");
+                    startX = event.clientX; startY = event.clientY;
+                    originX = parseFloat(getComputedStyle(badge).getPropertyValue("--badge-x")) || 0;
+                    originY = parseFloat(getComputedStyle(badge).getPropertyValue("--badge-y")) || 0;
+                    lastX = event.clientX;
+                    velocityX = 0;
+                });
+                badge.addEventListener("pointermove", event => {
+                    if (!dragging) return;
+                    const x = originX + (event.clientX - startX);
+                    const y = originY + (event.clientY - startY);
+                    velocityX = event.clientX - lastX;
+                    lastX = event.clientX;
+                    setBadge(x, y, Math.max(-18, Math.min(18, 5 + velocityX * .65)));
+                });
+                const releaseBadge = () => {
+                    if (!dragging) return;
+                    dragging = false;
+                    badge.classList.remove("is-dragging");
+                    setBadge(0, 0, Math.max(-10, Math.min(12, 4 + velocityX * 1.5)));
+                    window.setTimeout(() => setBadge(0, 0, 4), 520);
+                };
+                badge.addEventListener("pointerup", releaseBadge);
+                badge.addEventListener("pointercancel", releaseBadge);
+            }
+
+            /* Card border highlight follows the cursor direction. */
+            if (window.matchMedia("(pointer:fine)").matches) {
+                document.querySelectorAll(".project-card, .certification-card, .achievement-card, .skill-card, .timeline-content, .soft-card").forEach(card => {
+                    card.addEventListener("pointermove", event => {
+                        const rect = card.getBoundingClientRect();
+                        const angle = Math.atan2(event.clientY - (rect.top + rect.height / 2), event.clientX - (rect.left + rect.width / 2)) * 180 / Math.PI + 90;
+                        card.style.setProperty("--hover-angle", `${angle}deg`);
+                    }, { passive:true });
+                    card.addEventListener("pointerleave", () => card.style.removeProperty("--hover-angle"));
+                });
+            }
+
             // Highlight active navigation item based on visible section
             const navTargets = document.querySelectorAll(".nav-item");
             const navSections = [...navTargets].map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
@@ -2285,6 +2777,20 @@
                 });
             }, { rootMargin: "-35% 0px -55% 0px" });
             navSections.forEach(section => sectionObserver.observe(section));
+
+            document.querySelectorAll(".portfolio-tab").forEach(tab => {
+                tab.addEventListener("click", () => {
+                    const view = tab.dataset.portfolioView;
+                    document.querySelectorAll(".portfolio-tab").forEach(item => {
+                        const selected = item === tab;
+                        item.classList.toggle("active", selected);
+                        item.setAttribute("aria-selected", selected ? "true" : "false");
+                    });
+                    document.querySelectorAll(".portfolio-view").forEach(panel => {
+                        panel.classList.toggle("active", panel.dataset.portfolioPanel === view);
+                    });
+                });
+            });
 
             /* 2. SCROLL REVEAL & PROGRESS BAR ANIMATION */
             const reveals = document.querySelectorAll(
@@ -2427,7 +2933,7 @@
         (() => {
             const translations = {
                 id: {
-                    nav:['Home','About','Portfolio','Sertifikasi','Contact'], welcome:'Selamat datang', portfolio:'Portofolio Saya', role:'Siswa Teknik Komputer & Jaringan', school:'SMK Al-Hadiid Cileungsi', heroDesc:'Berawal dari rasa penasaran terhadap teknologi, sekarang menjadi passion. Aku suka bereksperimen dengan jaringan, server, Linux, MikroTik, dan kode—mengubah ide menjadi sesuatu yang nyata dan bermanfaat.', find:'TEMUKAN SAYA', projectsBtn:'Lihat Projek', contactBtn:'Hubungi Saya',
+                    nav:['Home','About','Portfolio','Contact'], welcome:'Selamat datang', portfolio:'Portofolio Saya', role:'Siswa Teknik Komputer & Jaringan', school:'SMK Al-Hadiid Cileungsi', heroDesc:'Berawal dari rasa penasaran terhadap teknologi, sekarang menjadi passion. Aku suka bereksperimen dengan jaringan, server, Linux, MikroTik, dan kode—mengubah ide menjadi sesuatu yang nyata dan bermanfaat.', find:'TEMUKAN SAYA', projectsBtn:'Lihat Projek', contactBtn:'Hubungi Saya',
                     about:['Tentang','Saya'], skills:['Keahlian','Saya'], experience:['Pengalaman','Praktik'], projects:['Projek','Saya'], gallery:['Galeri','Projek'], cert:['Sertifikasi','Saya'], contact:['Hubungi','Saya'],
                     aboutDesc:'Siswa Teknik Komputer dan Jaringan (TKJ) yang memiliki motivasi tinggi dan mampu beradaptasi, dengan pengalaman praktik dalam jaringan komputer, server berbasis Linux, dan infrastruktur jaringan fisik.', education:'Pendidikan', major:'Jurusan', interest:'Minat', interests:['Jaringan','Linux','Server','MikroTik','Fiber Optik','Desain Grafis'], proficiency:'Kemampuan', professional:'Keahlian Profesional', skillDesc:['Instalasi, konfigurasi, dan troubleshooting dasar.','LAN, infrastruktur jaringan, dan troubleshooting dasar.','IP Address, DHCP, NAT, routing, firewall, dan troubleshooting.','Peralatan fiber optik dasar dan fusion splicing.','Diagnosis hardware, software, dan jaringan dasar.','Poster, banner, media sosial, komposisi, tipografi, dan warna.'], emailLabel:'Email', soft:['Kerja Tim & Kolaborasi','Komunikasi & Koordinasi','Siap Bekerja Di Bawah Tekanan','Cepat Belajar & Adaptif','Tanggung Jawab & Manajemen Tugas','Etos Kerja yang Baik'],
                     expTitles:['Instalasi & Konfigurasi Debian Server','Infrastruktur Jaringan & Fiber Optik','Konfigurasi MikroTik','Desain Grafis & Media Kreatif'], expTags:['Lingkungan Mesin Virtual','Jaringan Fisik & Optik','Praktik Sekolah / Pelatihan','Canva & Desain Visual'],
@@ -2436,7 +2942,7 @@
                     certTitles:['Sertifikat Eric 2026','Certificate Of Achievement'], certDesc:['International Electronics and Robotics Innovations Competition (ERIC) 2026.','General English for Adults – Pre-Intermediate Level.'], connected:'Mari Terhubung!', contactDesc:'Silakan hubungi saya untuk diskusi teknis, kerja sama, atau peluang praktik industri.', phone:'Telepon / WhatsApp', location:'Lokasi', sendEmail:'Kirim Email', name:'Nama', message:'Pesan', namePh:'Nama Anda', emailPh:'Email Anda', messagePh:'Pesan Anda...', sendMessage:'Kirim Pesan', footerSub:'Teknik Komputer dan Jaringan • SMK Al-Hadiid Cileungsi'
                 },
                 en: {
-                    nav:['Home','About','Portfolio','Certifications','Contact'], welcome:'Welcome to', portfolio:'My Portfolio', role:'Computer & Network Engineering Student', school:'SMK Al-Hadiid Cileungsi', heroDesc:'Technology started as curiosity and became my passion. I enjoy experimenting with networks, servers, Linux, MikroTik, and code—turning ideas into something real and useful.', find:'FIND ME', projectsBtn:'View Projects', contactBtn:'Contact Me',
+                    nav:['Home','About','Portfolio','Contact'], welcome:'Welcome to', portfolio:'My Portfolio', role:'Computer & Network Engineering Student', school:'SMK Al-Hadiid Cileungsi', heroDesc:'Technology started as curiosity and became my passion. I enjoy experimenting with networks, servers, Linux, MikroTik, and code—turning ideas into something real and useful.', find:'FIND ME', projectsBtn:'View Projects', contactBtn:'Contact Me',
                     about:['About','Me'], skills:['My','Skills'], experience:['Practical','Experience'], projects:['My','Projects'], gallery:['Project','Gallery'], cert:['My','Certifications'], contact:['Contact','Me'],
                     aboutDesc:'A Computer and Network Engineering student who is highly motivated and adaptable, with practical experience in computer networking, Linux-based servers, and physical network infrastructure.', education:'Education', major:'Major', interest:'Interests', interests:['Networking','Linux','Server','MikroTik','Fiber Optic','Graphic Design'], proficiency:'Proficiency', professional:'Professional Skills', skillDesc:['Installation, configuration, and basic troubleshooting.','LAN, network infrastructure, and basic troubleshooting.','IP Address, DHCP, NAT, routing, firewall, and troubleshooting.','Basic fiber optic tools and fusion splicing.','Hardware, software, and basic network diagnosing.','Posters, banners, social media content, composition, typography, and color.'], emailLabel:'Email', soft:['Teamwork & Collaboration','Communication & Coordination','Ready to Work Under Pressure','Fast Learner & Adaptive','Responsibility & Task Management','Strong Work Ethic'],
                     expTitles:['Debian Server Installation & Configuration','Network Infrastructure & Fiber Optic','MikroTik Configuration','Graphic Design & Creative Media'], expTags:['Virtual Machine Environment','Physical & Optical Network','School Practice / Training','Canva & Visual Design'],
@@ -2445,7 +2951,7 @@
                     certTitles:['Certificate Of Eric 2026','Certificate Of Achievement'], certDesc:['International Electronics and Robotics Innovations Competition (ERIC) 2026.','General English for Adults – Pre-Intermediate Level.'], connected:'Let’s Connect!', contactDesc:'Contact me to discuss technical projects, collaboration, or internship opportunities.', phone:'Phone / WhatsApp', location:'Location', sendEmail:'Send Email', name:'Name', message:'Message', namePh:'Your name', emailPh:'Your email', messagePh:'Your message...', sendMessage:'Send Message', footerSub:'Computer and Network Engineering • SMK Al-Hadiid Cileungsi'
                 },
                 ja: {
-                    nav:['ホーム','私について','ポートフォリオ','資格','お問い合わせ'], welcome:'ようこそ', portfolio:'私のポートフォリオ', role:'コンピューター＆ネットワーク工学科の学生', school:'SMK Al-Hadiid Cileungsi', heroDesc:'技術への好奇心から始まり、今では情熱になりました。ネットワーク、サーバー、Linux、MikroTik、コードを実験し、アイデアを形にすることが好きです。', find:'SNS', projectsBtn:'作品を見る', contactBtn:'お問い合わせ',
+                    nav:['ホーム','私について','ポートフォリオ','お問い合わせ'], welcome:'ようこそ', portfolio:'私のポートフォリオ', role:'コンピューター＆ネットワーク工学科の学生', school:'SMK Al-Hadiid Cileungsi', heroDesc:'技術への好奇心から始まり、今では情熱になりました。ネットワーク、サーバー、Linux、MikroTik、コードを実験し、アイデアを形にすることが好きです。', find:'SNS', projectsBtn:'作品を見る', contactBtn:'お問い合わせ',
                     about:['私に','ついて'], skills:['私の','スキル'], experience:['実習','経験'], projects:['私の','作品'], gallery:['作品','ギャラリー'], cert:['私の','資格'], contact:['お問い合わせ',''],
                     aboutDesc:'コンピューターとネットワーク工学を学ぶ、意欲と適応力のある学生です。ネットワーク、Linuxサーバー、物理ネットワークインフラの実習経験があります。', education:'学歴', major:'専攻', interest:'興味', interests:['ネットワーク','Linux','サーバー','MikroTik','光ファイバー','グラフィックデザイン'], proficiency:'習熟度', professional:'ソフトスキル', skillDesc:['インストール、設定、基本的なトラブルシューティング。','LAN、ネットワークインフラ、基本的な診断。','IP、DHCP、NAT、ルーティング、ファイアウォール。','光ファイバー工具と融着接続。','ハードウェア、ソフトウェア、ネットワーク診断。','ポスター、バナー、SNS、構成、タイポグラフィ、色。'], emailLabel:'メール', soft:['チームワークと協力','コミュニケーション','プレッシャーへの対応','学習が早く適応力がある','責任感とタスク管理','高い職業倫理'],
                     expTitles:['Debianサーバーの構築と設定','ネットワークインフラと光ファイバー','MikroTik設定','グラフィックデザインとメディア'], expTags:['仮想マシン環境','物理・光ネットワーク','学校実習 / トレーニング','Canvaとビジュアルデザイン'],
@@ -2454,7 +2960,7 @@
                     certTitles:['ERIC 2026 証明書','修了証明書'], certDesc:['国際電子・ロボットイノベーション競技会（ERIC）2026。','一般英語コース（初級・中級）の修了証明書。'], connected:'お問い合わせ', contactDesc:'技術プロジェクト、協力、インターンシップについてお気軽にご連絡ください。', phone:'電話 / WhatsApp', location:'所在地', sendEmail:'メールを送る', name:'お名前', message:'メッセージ', namePh:'お名前', emailPh:'メールアドレス', messagePh:'メッセージ...', sendMessage:'送信', footerSub:'コンピューター＆ネットワーク工学 • SMK Al-Hadiid Cileungsi'
                 },
                 ar: {
-                    nav:['الرئيسية','نبذة عني','أعمالي','الشهادات','تواصل'], welcome:'مرحباً بكم', portfolio:'ملف أعمالي', role:'طالب هندسة الحاسوب والشبكات', school:'SMK Al-Hadiid Cileungsi', heroDesc:'بدأ شغفي بالتقنية من الفضول. أحب تجربة الشبكات والخوادم وLinux وMikroTik والبرمجة وتحويل الأفكار إلى واقع مفيد.', find:'تواصل معي', projectsBtn:'شاهد الأعمال', contactBtn:'تواصل معي',
+                    nav:['الرئيسية','نبذة عني','أعمالي','تواصل'], welcome:'مرحباً بكم', portfolio:'ملف أعمالي', role:'طالب هندسة الحاسوب والشبكات', school:'SMK Al-Hadiid Cileungsi', heroDesc:'بدأ شغفي بالتقنية من الفضول. أحب تجربة الشبكات والخوادم وLinux وMikroTik والبرمجة وتحويل الأفكار إلى واقع مفيد.', find:'تواصل معي', projectsBtn:'شاهد الأعمال', contactBtn:'تواصل معي',
                     about:['نبذة','عني'], skills:['مهاراتي',''], experience:['الخبرة','العملية'], projects:['مشاريعي',''], gallery:['معرض','المشاريع'], cert:['شهاداتي',''], contact:['تواصل','معي'],
                     aboutDesc:'طالب في هندسة الحاسوب والشبكات، متحمس وقادر على التكيف، مع خبرة عملية في شبكات الحاسوب وخوادم Linux والبنية التحتية للشبكات.', education:'التعليم', major:'التخصص', interest:'الاهتمامات', interests:['الشبكات','Linux','الخوادم','MikroTik','الألياف الضوئية','التصميم الجرافيكي'], proficiency:'المستوى', professional:'المهارات المهنية', skillDesc:['التثبيت والإعداد واستكشاف الأخطاء الأساسية.','شبكات LAN والبنية التحتية واستكشاف الأخطاء.','IP وDHCP وNAT والتوجيه والجدار الناري.','أدوات الألياف الأساسية واللحام.','تشخيص الأجهزة والبرامج والشبكات.','الملصقات واللافتات ومحتوى التواصل والألوان.'], emailLabel:'البريد الإلكتروني', soft:['العمل الجماعي والتعاون','التواصل والتنسيق','العمل تحت الضغط','التعلم السريع والتكيف','المسؤولية وإدارة المهام','أخلاقيات العمل'],
                     expTitles:['تثبيت وإعداد خادم Debian','البنية التحتية للشبكات والألياف','إعداد MikroTik','التصميم الجرافيكي والإبداعي'], expTags:['بيئة آلة افتراضية','الشبكات الفيزيائية والضوئية','تدريب مدرسي','Canva والتصميم المرئي'],
