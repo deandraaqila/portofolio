@@ -1774,8 +1774,80 @@
         .achievement-card i { color:#38d9ff; font-size:2rem; }
         .achievement-card strong { color:#f4f8ff; font-size:1rem; }
         .achievement-card span { color:#aebbd2; font-size:.86rem; line-height:1.55; }
-        .tech-stack-panel { max-width:1050px; margin:0 auto; min-height:210px; padding:35px; display:flex; flex-wrap:wrap; align-content:center; justify-content:center; gap:14px; }
-        .tech-stack-panel span { padding:14px 20px; color:#e9f2ff; border:1px solid rgba(80,160,255,.28); border-radius:999px; background:rgba(21,70,145,.22); font-weight:700; }
+        .tech-stack-panel {
+            max-width:1450px;
+            margin:0 auto;
+            padding:0;
+            display:grid;
+            grid-template-columns:repeat(6,minmax(0,1fr));
+            gap:22px;
+            background:transparent !important;
+            border:0 !important;
+            box-shadow:none !important;
+            backdrop-filter:none !important;
+        }
+        .tech-card {
+            position:relative;
+            min-height:0;
+            aspect-ratio:1 / 1;
+            padding:24px 14px;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            gap:13px;
+            overflow:hidden;
+            color:#e9f2ff;
+            border:1px solid rgba(109,151,216,.28);
+            border-radius:20px;
+            background:linear-gradient(145deg,rgba(18,29,50,.94),rgba(8,16,32,.92));
+            box-shadow:inset 0 1px rgba(255,255,255,.04),0 14px 28px rgba(0,0,0,.16);
+            transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+        }
+        .tech-card::before {
+            content:"";
+            position:absolute;
+            inset:-45%;
+            background:radial-gradient(circle,rgba(56,189,248,.18),transparent 58%);
+            opacity:0;
+            transition:opacity .3s ease;
+            pointer-events:none;
+        }
+        .tech-card::after {
+            content:"";
+            position:absolute;
+            inset:-1px;
+            border-radius:inherit;
+            padding:1.5px;
+            background:radial-gradient(circle 115px at var(--tech-light-x,50%) var(--tech-light-y,50%), #ffffff 0%, #ffeaa3 5%, #6edcff 15%, rgba(73,151,255,.55) 27%, transparent 58%);
+            -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+            -webkit-mask-composite:xor;
+            mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+            mask-composite:exclude;
+            mix-blend-mode:screen;
+            opacity:0;
+            pointer-events:none;
+            transition:opacity .12s ease-out;
+        }
+        .tech-card:hover {
+            transform:translateY(-8px) scale(1.018);
+            border-color:rgba(88,205,255,.8);
+            box-shadow:0 22px 42px rgba(0,0,0,.4),0 0 28px rgba(36,139,255,.24),inset 0 1px rgba(255,255,255,.12);
+        }
+        .tech-card:hover::before { opacity:.35; }
+        .tech-card:hover::after { opacity:1; }
+        .tech-card i {
+            position:relative;
+            z-index:1;
+            font-size:2.7rem;
+            line-height:1;
+            color:#46ccff;
+            filter:drop-shadow(0 0 12px rgba(52,198,255,.22));
+        }
+        .tech-card:nth-child(2n) i { color:#ffd642; }
+        .tech-card:nth-child(3n) i { color:#ff7850; }
+        .tech-card:nth-child(4n) i { color:#a4b9ff; }
+        .tech-card strong { position:relative; z-index:1; font-size:1rem; text-align:center; letter-spacing:.1px; }
         /* Certificates are presented in the Portfolio panel, like the reference site. */
         #certifications { display:none; }
         @keyframes portfolioViewIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
@@ -2151,11 +2223,70 @@
             .project-card, .certification-card { min-width:0 !important; width:100% !important; }
             .project-card .project-img-wrapper { height:230px !important; }
             .project-info { padding:18px !important; }
+            .tech-stack-panel { grid-template-columns:repeat(2,minmax(0,1fr)) !important; padding:14px !important; gap:12px !important; }
+            .tech-card { min-height:0; padding:18px 8px 15px; border-radius:16px; gap:12px; }
+            .tech-card i { font-size:2.45rem; }
+            .tech-card strong { font-size:.78rem; line-height:1.25; }
             .section { padding-left:5% !important; padding-right:5% !important; }
         }
         @media (max-width:390px) {
             .portfolio-tab { font-size:.7rem !important; padding-left:4px !important; padding-right:4px !important; }
             .project-card .project-img-wrapper { height:205px !important; }
+        }
+        @media (pointer:coarse) {
+            .tech-card::after { display:none !important; }
+        }
+        @media (min-width:701px) and (max-width:1100px) {
+            .tech-stack-panel { grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:16px !important; }
+        }
+
+        /* Project gallery coverflow slider. */
+        .gallery-slider { position:relative; max-width:1280px; margin:0 auto; padding:0 58px 42px; }
+        .gallery-slider .gallery-grid { position:relative; display:block !important; height:410px; overflow:visible; }
+        .gallery-slider .gallery-item {
+            position:absolute !important;
+            top:50%; left:50%;
+            width:min(430px,70vw); height:310px;
+            margin:0 !important;
+            opacity:0;
+            visibility:hidden;
+            pointer-events:none;
+            transform:translate(-50%,-50%) scale(.62);
+            transform-origin:center;
+            transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s ease,filter .45s ease;
+            filter:brightness(.52) saturate(.72);
+            z-index:1;
+        }
+        .gallery-slider .gallery-item.is-active,
+        .gallery-slider .gallery-item.is-prev,
+        .gallery-slider .gallery-item.is-next { visibility:visible; }
+        .gallery-slider .gallery-item.is-active {
+            opacity:1; pointer-events:auto; transform:translate(-50%,-50%) translateX(0) scale(1);
+            filter:none; z-index:3; box-shadow:0 28px 60px rgba(0,0,0,.48),0 0 32px rgba(41,145,255,.16);
+        }
+        .gallery-slider .gallery-item.is-prev { opacity:.62; transform:translate(-50%,-50%) translateX(-78%) scale(.72) perspective(800px) rotateY(9deg); z-index:2; }
+        .gallery-slider .gallery-item.is-next { opacity:.62; transform:translate(-50%,-50%) translateX(78%) scale(.72) perspective(800px) rotateY(-9deg); z-index:2; }
+        .gallery-slider .gallery-item img { width:100%; height:100%; object-fit:cover; }
+        .gallery-arrow {
+            position:absolute; top:50%; z-index:5; transform:translateY(-50%);
+            width:48px; height:48px; display:grid; place-items:center;
+            border:1px solid rgba(166,207,255,.32); border-radius:50%;
+            color:#e9f6ff; background:rgba(6,16,34,.75); backdrop-filter:blur(12px);
+            box-shadow:0 10px 25px rgba(0,0,0,.35),0 0 18px rgba(38,140,255,.15);
+            cursor:pointer; transition:transform .25s ease,background .25s ease,box-shadow .25s ease;
+        }
+        .gallery-arrow:hover { transform:translateY(-50%) scale(1.12); background:rgba(39,108,220,.72); box-shadow:0 0 26px rgba(54,173,255,.42); }
+        .gallery-prev { left:0; }.gallery-next { right:0; }
+        .gallery-dots { position:absolute; bottom:8px; left:50%; transform:translateX(-50%); display:flex; gap:7px; z-index:5; }
+        .gallery-dot { width:8px; height:8px; padding:0; border:0; border-radius:50%; background:rgba(181,205,239,.3); cursor:pointer; transition:width .25s ease,background .25s ease,box-shadow .25s ease; }
+        .gallery-dot.active { width:22px; border-radius:99px; background:#55cfff; box-shadow:0 0 14px rgba(67,193,255,.7); }
+        @media (max-width:700px) {
+            .gallery-slider { padding:0 34px 36px; }
+            .gallery-slider .gallery-grid { height:315px; }
+            .gallery-slider .gallery-item { width:min(330px,78vw); height:238px; }
+            .gallery-slider .gallery-item.is-prev { transform:translate(-50%,-50%) translateX(-73%) scale(.62); }
+            .gallery-slider .gallery-item.is-next { transform:translate(-50%,-50%) translateX(73%) scale(.62); }
+            .gallery-arrow { width:38px; height:38px; font-size:.8rem; }
         }
 
     </style>
@@ -2613,7 +2744,18 @@
 
         <div class="portfolio-view" data-portfolio-panel="tech">
             <div class="tech-stack-panel glass-card">
-                <span>Linux / Debian</span><span>Computer Networking</span><span>MikroTik</span><span>Fiber Optic</span><span>HTML &amp; CSS</span><span>JavaScript</span><span>Canva</span>
+                <div class="tech-card"><i class="fa-brands fa-linux"></i><strong>Linux / Debian</strong></div>
+                <div class="tech-card"><i class="fa-solid fa-network-wired"></i><strong>Computer Networking</strong></div>
+                <div class="tech-card"><i class="fa-solid fa-wifi"></i><strong>MikroTik</strong></div>
+                <div class="tech-card"><i class="fa-solid fa-bolt"></i><strong>Fiber Optic</strong></div>
+                <div class="tech-card"><i class="fa-brands fa-html5"></i><strong>HTML &amp; CSS</strong></div>
+                <div class="tech-card"><i class="fa-brands fa-js"></i><strong>JavaScript</strong></div>
+                <div class="tech-card"><i class="fa-solid fa-palette"></i><strong>Canva &amp; Visual Design</strong></div>
+                <div class="tech-card"><i class="fa-solid fa-screwdriver-wrench"></i><strong>Troubleshooting</strong></div>
+                <div class="tech-card"><i class="fa-solid fa-server"></i><strong>Server</strong></div>
+                <div class="tech-card"><i class="fa-solid fa-ethernet"></i><strong>LAN Infrastructure</strong></div>
+                <div class="tech-card"><i class="fa-solid fa-pen-nib"></i><strong>Graphic Design</strong></div>
+                <div class="tech-card"><i class="fa-solid fa-terminal"></i><strong>Linux CLI</strong></div>
             </div>
         </div>
     </section>
@@ -2625,7 +2767,9 @@
             <div class="title-underline"></div>
         </div>
 
-        <div class="gallery-grid reveal-fade-up">
+        <div class="gallery-slider reveal-fade-up" aria-label="Project gallery slider">
+            <button class="gallery-arrow gallery-prev" type="button" aria-label="Project sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="gallery-grid">
             <div class="gallery-item glass-card" onclick="openLightbox('projrect1.jpg.jpeg')">
                 <img src="projrect1.jpg.jpeg" alt="Debian" onerror="this.src='https://via.placeholder.com/400x300/e2e8f0/0284c7?text=Debian+Server'">
                 <div class="gallery-hover"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
@@ -2661,6 +2805,9 @@
                 <img src="lan.jpeg" alt="Dokumentasi project tambahan 2">
                 <div class="gallery-hover"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
             </div>
+            </div>
+            <button class="gallery-arrow gallery-next" type="button" aria-label="Project berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+            <div class="gallery-dots" aria-label="Pilih project"></div>
         </div>
     </section>
 
@@ -3084,6 +3231,20 @@
                     }, { passive:true });
                     card.addEventListener("pointerleave", () => card.style.removeProperty("--hover-angle"));
                 });
+
+                // Local spotlight for the Tech Stack cards, following the
+                // cursor instead of using a static hover glow.
+                document.querySelectorAll(".tech-card").forEach(card => {
+                    card.addEventListener("pointermove", event => {
+                        const rect = card.getBoundingClientRect();
+                        card.style.setProperty("--tech-light-x", `${event.clientX - rect.left}px`);
+                        card.style.setProperty("--tech-light-y", `${event.clientY - rect.top}px`);
+                    }, { passive:true });
+                    card.addEventListener("pointerleave", () => {
+                        card.style.removeProperty("--tech-light-x");
+                        card.style.removeProperty("--tech-light-y");
+                    });
+                });
             }
 
             // Highlight active navigation item based on visible section
@@ -3111,6 +3272,56 @@
                     });
                 });
             });
+
+            /* Project Gallery coverflow slider with arrows, dots and swipe. */
+            const gallerySlider = document.querySelector(".gallery-slider");
+            if (gallerySlider) {
+                const slides = [...gallerySlider.querySelectorAll(".gallery-item")];
+                const dots = gallerySlider.querySelector(".gallery-dots");
+                const previous = gallerySlider.querySelector(".gallery-prev");
+                const next = gallerySlider.querySelector(".gallery-next");
+                let activeSlide = 0;
+                let touchStartX = 0;
+
+                slides.forEach((_, index) => {
+                    const dot = document.createElement("button");
+                    dot.type = "button";
+                    dot.className = "gallery-dot";
+                    dot.setAttribute("aria-label", `Buka project ${index + 1}`);
+                    dot.addEventListener("click", () => { activeSlide = index; renderSlider(); });
+                    dots.appendChild(dot);
+                });
+
+                const renderSlider = () => {
+                    const total = slides.length;
+                    slides.forEach((slide, index) => {
+                        let offset = (index - activeSlide + total) % total;
+                        if (offset > total / 2) offset -= total;
+                        slide.classList.toggle("is-active", offset === 0);
+                        slide.classList.toggle("is-prev", offset === -1);
+                        slide.classList.toggle("is-next", offset === 1);
+                        slide.setAttribute("aria-hidden", offset === 0 ? "false" : "true");
+                    });
+                    dots.querySelectorAll(".gallery-dot").forEach((dot, index) => dot.classList.toggle("active", index === activeSlide));
+                };
+                const move = direction => {
+                    activeSlide = (activeSlide + direction + slides.length) % slides.length;
+                    renderSlider();
+                };
+                previous.addEventListener("click", () => move(-1));
+                next.addEventListener("click", () => move(1));
+                gallerySlider.addEventListener("touchstart", event => { touchStartX = event.touches[0].clientX; }, { passive:true });
+                gallerySlider.addEventListener("touchend", event => {
+                    const distance = event.changedTouches[0].clientX - touchStartX;
+                    if (Math.abs(distance) > 45) move(distance < 0 ? 1 : -1);
+                }, { passive:true });
+                gallerySlider.addEventListener("keydown", event => {
+                    if (event.key === "ArrowLeft") move(-1);
+                    if (event.key === "ArrowRight") move(1);
+                });
+                gallerySlider.tabIndex = 0;
+                renderSlider();
+            }
 
             /* 2. SCROLL REVEAL & PROGRESS BAR ANIMATION */
             const reveals = document.querySelectorAll(
