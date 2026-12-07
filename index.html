@@ -1614,7 +1614,9 @@
             transform:translateX(-50%) rotate(-7deg) !important;
             background:repeating-linear-gradient(90deg,#091222 0 7px,#26344b 7px 10px,#101a2d 10px 17px) !important;
             box-shadow:inset 2px 0 rgba(255,255,255,.12),inset -2px 0 rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.55);
-            z-index:1;
+            /* Strap stays visually behind the card, while the transparent
+               canvas also contains the clip/ring that must sit over its top. */
+            z-index:4;
         }
         .id-lanyard::before {
             content:"";
@@ -1630,13 +1632,101 @@
             box-shadow:0 3px 7px rgba(0,0,0,.5);
         }
         .id-lanyard::after { inset:18px 0 auto; height:175px; color:#c6d2e4; font-size:7px; letter-spacing:1.4px; text-shadow:0 1px 2px #000; }
+        /* Three.js lanyard: the strap itself is rendered as a lightweight 3D ribbon. */
+        #id-lanyard-canvas {
+            position:absolute;
+            top:-212px !important;
+            left:50%;
+            width:170px !important;
+            height:270px !important;
+            transform:translateX(-50%);
+            z-index:4;
+            pointer-events:none;
+            overflow:visible;
+        }
+        #id-lanyard-canvas canvas { display:block; width:100%; height:100%; overflow:visible; }
+        .lanyard-print {
+            position:absolute;
+            left:50%;
+            top:108px;
+            width:172px;
+            height:24px;
+            transform:translate(-50%,-50%) rotate(90deg);
+            z-index:6;
+            pointer-events:none;
+            color:#f7f9ff;
+            font:900 12px/1 var(--font-main);
+            letter-spacing:.35px;
+            writing-mode:horizontal-tb;
+            text-shadow:0 1px 2px #02050b,0 0 4px rgba(255,255,255,.24);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            white-space:nowrap;
+        }
+        .lanyard-print b { color:#2fbaff; font-weight:900; }
+        .lanyard-print.second { display:none; }
+        #id-lanyard-canvas::after,
+        #id-lanyard-canvas::before { display:none; }
+        /* The metal clip and ring are now rendered by Three.js. */
+        .id-hook { display:none !important; }
         .id-hook { top:-35px !important; width:27px; height:35px; border-width:4px; background:transparent; }
+
+        /* Portrait badge treatment based on the supplied physical name-card
+           reference. Content remains the portfolio's existing identity data. */
+        .id-badge { margin-top:68px !important; }
+        .id-card {
+            width:min(350px, calc(100vw - 58px)) !important;
+            min-height:570px !important;
+            padding:18px 18px 16px !important;
+            border:8px solid #111827 !important;
+            border-radius:18px !important;
+            transform:none !important;
+            background:linear-gradient(145deg,#f3eed8 0%,#e2dfca 60%,#f5efd9 100%) !important;
+            box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.24),0 0 42px rgba(27,112,255,.2) !important;
+        }
+        .id-card-top {
+            margin:-18px -18px 0 !important;
+            padding:14px 16px 12px !important;
+            min-height:48px;
+            background:#0b1428 !important;
+            border-bottom:3px solid #111827 !important;
+            color:#f7f5e9 !important;
+            font-size:.68rem !important;
+            letter-spacing:1.15px !important;
+        }
+        .id-card-top i { color:#42d1ff !important; }
+        .id-card-label {
+            margin:18px 0 14px !important;
+            font-size:2.25rem !important;
+            line-height:1 !important;
+            letter-spacing:.5px !important;
+            color:#17213a !important;
+        }
+        .id-photo-wrap {
+            height:278px !important;
+            border:6px solid #fff !important;
+            background:#aeb9c5 !important;
+            box-shadow:0 7px 18px rgba(0,0,0,.25) !important;
+        }
+        .id-photo-wrap img { object-position:center 30% !important; filter:saturate(.95) contrast(1.03); }
+        .id-card-name {
+            margin:16px 0 7px !important;
+            font-size:1.05rem !important;
+            line-height:1.05 !important;
+            color:#17213a !important;
+            letter-spacing:.3px !important;
+        }
+        .id-card-name strong { font-size:1.45rem !important; }
+        .id-card-role { font-size:.56rem !important; letter-spacing:1.1px !important; color:#304967 !important; }
+        .id-card-bottom { padding-top:15px !important; font-size:1rem !important; color:#17213a !important; }
+        .id-card::after { content:none !important; }
         @media (max-width:650px) {
-            .id-card { width:min(270px,calc(100vw - 92px)) !important; min-height:405px !important; padding:15px !important; }
+            .id-card { width:min(330px,calc(100vw - 42px)) !important; min-height:540px !important; padding:15px !important; }
             .id-card-top { margin:-15px -15px 0; }
-            .id-card-label { font-size:1.55rem; }
-            .id-card::after { top:190px; right:-48px; }
-            .id-lanyard { top:-172px !important; height:212px !important; width:39px !important; }
+            .id-card-label { font-size:2rem !important; }
+            .id-photo-wrap { height:255px !important; }
+            #id-lanyard-canvas { top:-212px !important; height:270px !important; width:190px !important; }
         }
 
         /* Portfolio navigation inspired by the reference: one unified glass control. */
@@ -2043,6 +2133,31 @@
             background-size:100% 100%;
         }
 
+        /* Final responsive pass: keep the mobile portfolio readable and let
+           the pointer-following spotlight remain visible on desktop. */
+        body::after {
+            display:block !important;
+            background:radial-gradient(circle 340px at var(--mouse-x,50%) var(--mouse-y,50%), rgba(64,220,255,.48) 0%, rgba(48,125,255,.28) 32%, rgba(22,73,180,.12) 55%, transparent 78%) !important;
+            mix-blend-mode:screen;
+            opacity:1 !important;
+            transition:background .08s ease-out;
+        }
+        @media (pointer:coarse), (max-width:700px) {
+            body::after { display:none !important; }
+            .portfolio-tabs { grid-template-columns:repeat(2,minmax(0,1fr)) !important; width:100% !important; gap:6px !important; }
+            .portfolio-tab { min-width:0 !important; min-height:52px !important; padding:9px 7px !important; font-size:.78rem !important; line-height:1.15 !important; text-align:center; }
+            .portfolio-tab i { flex:0 0 auto; }
+            .projects-grid, .certification-grid { grid-template-columns:1fr !important; width:100% !important; gap:18px !important; }
+            .project-card, .certification-card { min-width:0 !important; width:100% !important; }
+            .project-card .project-img-wrapper { height:230px !important; }
+            .project-info { padding:18px !important; }
+            .section { padding-left:5% !important; padding-right:5% !important; }
+        }
+        @media (max-width:390px) {
+            .portfolio-tab { font-size:.7rem !important; padding-left:4px !important; padding-right:4px !important; }
+            .project-card .project-img-wrapper { height:205px !important; }
+        }
+
     </style>
 </head>
 <body>
@@ -2095,7 +2210,10 @@
 
             <div class="hero-image-wrapper reveal-scale">
                 <div class="id-badge" aria-label="Kartu identitas portofolio">
-                    <div class="id-lanyard"></div>
+                    <div id="id-lanyard-canvas" aria-label="Tali name card 3D dengan desain deandra.dev">
+                        <span class="lanyard-print"><span>deandra</span><b>.dev</b></span>
+                        <span class="lanyard-print second" aria-hidden="true"><span>deandra</span><b>.dev</b></span>
+                    </div>
                     <div class="id-hook"></div>
                     <div class="id-card">
                         <div class="id-card-top"><span>DEANDRA AQILA RAHMAN</span><i class="fa-solid fa-microchip"></i></div>
@@ -2662,6 +2780,206 @@
     <div class="custom-cursor" aria-hidden="true"></div><div class="custom-cursor-dot" aria-hidden="true"></div>
 
     <!-- JavaScript Interaktif -->
+    <script type="module">
+        /* Three.js lanyard --------------------------------------------------
+           Kept isolated from the rest of the portfolio so the existing page
+           interactions and language switcher remain unchanged. */
+        import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
+
+        const lanyardMount = document.getElementById('id-lanyard-canvas');
+        if (lanyardMount) {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 100);
+            camera.position.set(0, 0.1, 6.2);
+            camera.lookAt(0, 0, 0);
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.outputColorSpace = THREE.SRGBColorSpace;
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            lanyardMount.appendChild(renderer.domElement);
+
+            scene.add(new THREE.AmbientLight(0xffffff, 1.8));
+            const keyLight = new THREE.DirectionalLight(0x9edcff, 2.5);
+            keyLight.position.set(-2, 3, 4);
+            scene.add(keyLight);
+            const rimLight = new THREE.PointLight(0x147dff, 3, 8);
+            rimLight.position.set(1.4, -0.7, 2.5);
+            scene.add(rimLight);
+
+            const makeLanyardMaps = () => {
+                const textureCanvas = document.createElement('canvas');
+                textureCanvas.width = 640;
+                textureCanvas.height = 1280;
+                const ctx = textureCanvas.getContext('2d');
+                ctx.fillStyle = '#080b12';
+                ctx.fillRect(0, 0, textureCanvas.width, textureCanvas.height);
+                // Fine woven polyester grain: crossed threads, slight variation,
+                // and a darker selvage at both long edges.
+                for (let x = 0; x < textureCanvas.width; x += 6) {
+                    ctx.strokeStyle = x % 12 ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.28)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 55, textureCanvas.height); ctx.stroke();
+                }
+                for (let y = 0; y < textureCanvas.height; y += 7) {
+                    ctx.strokeStyle = y % 14 ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.22)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(textureCanvas.width, y + 45); ctx.stroke();
+                }
+                const edge = ctx.createLinearGradient(0, 0, textureCanvas.width, 0);
+                edge.addColorStop(0, 'rgba(0,0,0,.55)'); edge.addColorStop(.08, 'transparent');
+                edge.addColorStop(.92, 'transparent'); edge.addColorStop(1, 'rgba(0,0,0,.55)');
+                ctx.fillStyle = edge; ctx.fillRect(0, 0, textureCanvas.width, textureCanvas.height);
+                // Printed lanyard lettering follows the length of the strap,
+                // matching the real vertical name-card strap orientation.
+                // The printed wordmark is rendered separately as crisp labels
+                // above the fabric mesh so elastic deformation never squashes it.
+                const texture = new THREE.CanvasTexture(textureCanvas);
+                texture.colorSpace = THREE.SRGBColorSpace;
+                texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+                const normalCanvas = document.createElement('canvas');
+                normalCanvas.width = textureCanvas.width; normalCanvas.height = textureCanvas.height;
+                const normalCtx = normalCanvas.getContext('2d');
+                normalCtx.fillStyle = '#8080ff'; normalCtx.fillRect(0, 0, normalCanvas.width, normalCanvas.height);
+                normalCtx.strokeStyle = '#a0a0ff'; normalCtx.lineWidth = 2;
+                for (let x = 0; x < normalCanvas.width; x += 6) {
+                    normalCtx.beginPath(); normalCtx.moveTo(x, 0); normalCtx.lineTo(x + 55, normalCanvas.height); normalCtx.stroke();
+                }
+                for (let y = 0; y < normalCanvas.height; y += 7) {
+                    normalCtx.beginPath(); normalCtx.moveTo(0, y); normalCtx.lineTo(normalCanvas.width, y + 45); normalCtx.stroke();
+                }
+                const normalMap = new THREE.CanvasTexture(normalCanvas);
+                normalMap.anisotropy = texture.anisotropy;
+                return { map: texture, normalMap };
+            };
+
+            // Straight hanging strap: it enters from above and ends at the
+            // clip, just like a physical badge lanyard.
+            const pathPoints = [
+                // The first point is deliberately above the visible mount so
+                // the strap always touches the top anchor with no gap.
+                new THREE.Vector3(-0.02, 3.42, 0), new THREE.Vector3(-0.05, 1.82, 0.02),
+                new THREE.Vector3(-0.04, 0.76, 0.025), new THREE.Vector3(-0.01, -0.08, 0.02),
+                new THREE.Vector3(0.01, -0.69, 0)
+            ];
+            const strapCurve = new THREE.CatmullRomCurve3(pathPoints, false, 'centripetal', .4);
+            const smoothPoints = strapCurve.getPoints(80);
+            const strapWidth = 0.34, strapDepth = 0.085;
+            const vertices = [], uvs = [], indices = [];
+            smoothPoints.forEach((point, index) => {
+                const prev = smoothPoints[Math.max(0, index - 1)];
+                const next = smoothPoints[Math.min(smoothPoints.length - 1, index + 1)];
+                const tangent = next.clone().sub(prev).normalize();
+                const side = new THREE.Vector3(-tangent.y, tangent.x, 0).normalize().multiplyScalar(strapWidth / 2);
+                const frontZ = point.z + strapDepth / 2 + .045;
+                const backZ = point.z - strapDepth / 2 + .045;
+                vertices.push(
+                    point.x - side.x, point.y - side.y, frontZ, point.x + side.x, point.y + side.y, frontZ,
+                    point.x - side.x, point.y - side.y, backZ, point.x + side.x, point.y + side.y, backZ
+                );
+                const v = index / (smoothPoints.length - 1), i = index * 4;
+                uvs.push(0, v, 1, v, 0, v, 1, v);
+                if (index < smoothPoints.length - 1) {
+                    const n = i + 4;
+                    indices.push(i, i + 1, n, i + 1, n + 1, n);
+                    indices.push(i + 3, i + 2, n + 3, i + 2, n + 2, n + 3);
+                    indices.push(i, n, i + 2, n, n + 2, i + 2, i + 1, i + 3, n + 1, i + 3, n + 3, n + 1);
+                }
+            });
+            const strapGeometry = new THREE.BufferGeometry();
+            strapGeometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+            strapGeometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+            strapGeometry.setIndex(indices);
+            strapGeometry.computeVertexNormals();
+            const baseVertices = vertices.slice();
+            const fabricMaps = makeLanyardMaps();
+            const strapMaterial = new THREE.MeshStandardMaterial({
+                map: fabricMaps.map, normalMap: fabricMaps.normalMap, normalScale: new THREE.Vector2(.55, .55),
+                color: 0xffffff, roughness: .94, metalness: .03,
+                side: THREE.DoubleSide
+            });
+            const strap = new THREE.Mesh(strapGeometry, strapMaterial);
+            strap.castShadow = true;
+            scene.add(strap);
+
+            // Raised stitched selvedge: the small highlight along both edges
+            // makes the ribbon read as sewn fabric instead of a flat polygon.
+            const stitchMaterial = new THREE.MeshStandardMaterial({ color: 0x78869a, roughness: .62, metalness: .08 });
+            [-1, 1].forEach(edgeSide => {
+                const edgePoints = smoothPoints.map((point, index) => {
+                    const prev = smoothPoints[Math.max(0, index - 1)];
+                    const next = smoothPoints[Math.min(smoothPoints.length - 1, index + 1)];
+                    const tangent = next.clone().sub(prev).normalize();
+                    const side = new THREE.Vector3(-tangent.y, tangent.x, 0).normalize().multiplyScalar(edgeSide * (strapWidth / 2 - .018));
+                    return new THREE.Vector3(point.x + side.x, point.y + side.y, point.z + .12);
+                });
+                const stitch = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(edgePoints), 120, .009, 5, false), stitchMaterial);
+                stitch.castShadow = true;
+                scene.add(stitch);
+            });
+
+            const metalMaterial = new THREE.MeshPhysicalMaterial({ color: 0xd6dce4, metalness: .96, roughness: .16, clearcoat: .8, clearcoatRoughness: .1 });
+            const connector = new THREE.Mesh(new THREE.BoxGeometry(.39, .17, .2, 4, 3, 3), metalMaterial);
+            connector.position.set(0, -0.82, .12);
+            connector.castShadow = true;
+            scene.add(connector);
+            const connectorFace = new THREE.Mesh(new THREE.BoxGeometry(.33, .13, .035, 3, 2, 2), metalMaterial);
+            connectorFace.position.set(0, -0.82, .245);
+            connectorFace.castShadow = true;
+            scene.add(connectorFace);
+            // Open-looking round ring between the clip and the card slot.
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(.135, .035, 12, 28), metalMaterial);
+            ring.rotation.x = Math.PI / 2;
+            ring.position.set(0, -0.99, .12);
+            ring.castShadow = true;
+            scene.add(ring);
+            const ringShadow = new THREE.Mesh(new THREE.TorusGeometry(.135, .055, 10, 28), new THREE.MeshBasicMaterial({ color: 0x060b14 }));
+            ringShadow.rotation.x = Math.PI / 2;
+            ringShadow.position.set(0, -0.99, .095);
+            scene.add(ringShadow);
+
+            const resize = () => {
+                const width = lanyardMount.clientWidth || 170;
+                const height = lanyardMount.clientHeight || 270;
+                renderer.setSize(width, height, false);
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+            };
+            resize();
+            window.addEventListener('resize', resize, { passive: true });
+
+            const clock = new THREE.Clock();
+            const animate = () => {
+                const elapsed = clock.getElapsedTime();
+                // Elastic fabric motion: the strap bends progressively toward
+                // the clip, while its printed artwork remains a fixed texture.
+                const position = strapGeometry.attributes.position.array;
+                for (let i = 0; i < position.length; i += 3) {
+                    const y = baseVertices[i + 1];
+                    const progress = THREE.MathUtils.clamp((3.42 - y) / 4.11, 0, 1);
+                    // Maximum flex is in the middle; both ends stay anchored.
+                    const bend = Math.sin(elapsed * 1.8) * 0.055 * progress * (1 - progress);
+                    position[i] = baseVertices[i] + bend;
+                    position[i + 2] = baseVertices[i + 2] + Math.sin(elapsed * 2.2 + progress * 4) * 0.012 * progress * (1 - progress);
+                }
+                strapGeometry.attributes.position.needsUpdate = true;
+                strapGeometry.computeVertexNormals();
+                // Hardware remains fixed and aligned with the card slot.
+                strap.rotation.z = 0;
+                strap.rotation.y = 0;
+                connector.rotation.y = 0;
+                connectorFace.rotation.y = 0;
+                ring.rotation.y = 0;
+                ringShadow.rotation.y = 0;
+                renderer.render(scene, camera);
+                requestAnimationFrame(animate);
+            };
+            animate();
+        }
+    </script>
+
     <script>
         document.addEventListener("DOMContentLoaded", () => {
 
@@ -2738,7 +3056,9 @@
                 badge.addEventListener("pointermove", event => {
                     if (!dragging) return;
                     const x = originX + (event.clientX - startX);
-                    const y = originY + (event.clientY - startY);
+                    // Keep the top anchor attached: the card can still move
+                    // sideways and tilt, but cannot pull the strap away from it.
+                    const y = 0;
                     velocityX = event.clientX - lastX;
                     lastX = event.clientX;
                     setBadge(x, y, Math.max(-18, Math.min(18, 5 + velocityX * .65)));
