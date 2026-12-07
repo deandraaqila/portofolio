@@ -2288,6 +2288,12 @@
             .gallery-slider .gallery-item.is-next { transform:translate(-50%,-50%) translateX(73%) scale(.62); }
             .gallery-arrow { width:38px; height:38px; font-size:.8rem; }
         }
+        /* Scroll-aware navbar animation for desktop and mobile. */
+        .navbar.nav-hidden {
+            transform:translate(-50%,-140%) !important;
+            opacity:0 !important;
+            pointer-events:none !important;
+        }
 
     </style>
 </head>
@@ -3169,10 +3175,13 @@
                 const currentScrollY = window.scrollY;
                 navbar.classList.toggle("scrolled", currentScrollY > 35);
 
-                // On small screens, keep the fixed navbar out of the content while scrolling down.
-                if (window.matchMedia("(max-width: 650px)").matches && !navLinks.classList.contains("active")) {
-                    navbar.classList.toggle("nav-hidden", currentScrollY > lastScrollY && currentScrollY > 90);
-                } else {
+                // Hide the fixed navbar while scrolling down on every screen,
+                // then reveal it as soon as the user scrolls back up.
+                const scrollingDown = currentScrollY > lastScrollY + 2;
+                const scrollingUp = currentScrollY < lastScrollY - 2;
+                if (!navLinks.classList.contains("active") && scrollingDown && currentScrollY > 90) {
+                    navbar.classList.add("nav-hidden");
+                } else if (scrollingUp || currentScrollY <= 90 || navLinks.classList.contains("active")) {
                     navbar.classList.remove("nav-hidden");
                 }
                 lastScrollY = currentScrollY;
